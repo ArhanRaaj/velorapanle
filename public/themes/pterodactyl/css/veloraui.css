@@ -1,0 +1,522 @@
+/**
+ * VeloraUI Premium Theme Stylesheet
+ * Completely overhauls AdminLTE v2 / Bootstrap 3 to look like a modern SaaS dashboard.
+ */
+
+:root {
+    --velora-accent: #6366f1;
+    --velora-sidebar: #0c0d12;
+    --velora-navbar: rgba(12, 13, 18, 0.7);
+    --velora-card: rgba(20, 21, 28, 0.65);
+    --velora-button: #6366f1;
+    --velora-border: rgba(255, 255, 255, 0.08);
+    --velora-text: #f3f4f6;
+    --velora-radius: 18px;
+    --velora-blur: 16px;
+}
+
+/* Scrollbar Overrides */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Base Body Resets */
+body {
+    background-color: var(--velora-sidebar) !important;
+    color: var(--velora-text) !important;
+    letter-spacing: -0.01em;
+}
+
+.wrapper {
+    background-color: var(--velora-sidebar) !important;
+}
+
+/* Top Navigation Bar */
+.main-header {
+    background: var(--velora-navbar) !important;
+    backdrop-filter: blur(var(--velora-blur)) !important;
+    -webkit-backdrop-filter: blur(var(--velora-blur)) !important;
+    border-bottom: 1px solid var(--velora-border) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+.main-header .navbar {
+    background: transparent !important;
+}
+
+.main-header .logo {
+    background: transparent !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.03em;
+    font-size: 20px !important;
+    border-right: 1px solid var(--velora-border) !important;
+    height: 50px !important;
+    line-height: 50px !important;
+}
+
+.main-header .logo:hover {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.main-header .navbar .sidebar-toggle {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+.main-header .navbar .sidebar-toggle:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #fff !important;
+}
+
+.navbar-custom-menu .navbar-nav > li > a {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+.navbar-custom-menu .navbar-nav > li > a:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #fff !important;
+}
+
+/* Sidebar Navigation */
+.main-sidebar {
+    background-color: var(--velora-sidebar) !important;
+    border-right: 1px solid var(--velora-border) !important;
+    padding-top: 15px;
+}
+
+.sidebar-menu > li.header {
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.35) !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 20px 20px 8px 20px !important;
+}
+
+.sidebar-menu > li > a {
+    margin: 4px 12px !important;
+    padding: 12px 18px !important;
+    border-radius: var(--velora-radius) !important;
+    border-left: none !important;
+    color: rgba(255, 255, 255, 0.65) !important;
+    font-weight: 500 !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.sidebar-menu > li > a:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #fff !important;
+    padding-left: 22px !important;
+}
+
+.sidebar-menu > li.active > a {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #fff !important;
+    border-left: 3px solid var(--velora-accent) !important;
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.02) !important;
+}
+
+.sidebar-menu > li > a > i {
+    margin-right: 10px !important;
+    font-size: 14px !important;
+}
+
+/* Content Area */
+.content-wrapper {
+    background: transparent !important;
+    padding: 24px 30px !important;
+}
+
+.content-header {
+    padding: 0 0 20px 0 !important;
+}
+
+.content-header > h1 {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.03em;
+    color: #fff !important;
+    margin: 0 !important;
+}
+
+.content-header > h1 > small {
+    font-size: 14px !important;
+    color: rgba(255, 255, 255, 0.4) !important;
+    display: block;
+    margin-top: 4px;
+    font-weight: 400 !important;
+}
+
+.content-header > .breadcrumb {
+    top: 15px !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid var(--velora-border) !important;
+    border-radius: 20px !important;
+    padding: 6px 14px !important;
+}
+
+.content-header > .breadcrumb > li,
+.content-header > .breadcrumb > li > a {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.content-header > .breadcrumb > li.active {
+    color: #fff !important;
+    font-weight: 500;
+}
+
+/* Cards & Boxes Overhaul */
+.box {
+    background: var(--velora-card) !important;
+    backdrop-filter: blur(var(--velora-blur)) !important;
+    -webkit-backdrop-filter: blur(var(--velora-blur)) !important;
+    border: 1px solid var(--velora-border) !important;
+    border-top: 1px solid var(--velora-border) !important;
+    border-radius: var(--velora-radius) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important;
+    margin-bottom: 30px !important;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease !important;
+}
+
+.box:hover {
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.box-header {
+    background: rgba(255, 255, 255, 0.01) !important;
+    border-bottom: 1px solid var(--velora-border) !important;
+    padding: 18px 24px !important;
+    color: #fff !important;
+}
+
+.box-title {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+}
+
+.box-body {
+    padding: 24px !important;
+}
+
+.box-footer {
+    background: rgba(0, 0, 0, 0.1) !important;
+    border-top: 1px solid var(--velora-border) !important;
+    padding: 16px 24px !important;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px !important;
+    padding: 9px 18px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.btn-primary {
+    background-color: var(--velora-button) !important;
+    border-color: var(--velora-button) !important;
+    color: #fff !important;
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: var(--velora-button) !important;
+    border-color: var(--velora-button) !important;
+    filter: brightness(1.15) !important;
+    box-shadow: 0 0 14px rgba(99, 102, 241, 0.4) !important;
+}
+
+.btn-success {
+    background-color: #10b981 !important;
+    border-color: #10b981 !important;
+    color: #fff !important;
+}
+.btn-success:hover {
+    filter: brightness(1.1) !important;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.4) !important;
+}
+
+.btn-danger {
+    background-color: #ef4444 !important;
+    border-color: #ef4444 !important;
+}
+.btn-danger:hover {
+    filter: brightness(1.1) !important;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.4) !important;
+}
+
+.btn-warning {
+    background-color: #f59e0b !important;
+    border-color: #f59e0b !important;
+}
+.btn-warning:hover {
+    filter: brightness(1.1) !important;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.4) !important;
+}
+
+.btn-default {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    border-color: var(--velora-border) !important;
+    color: #f3f4f6 !important;
+}
+.btn-default:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #fff !important;
+}
+
+/* Forms & Inputs */
+.form-control {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid var(--velora-border) !important;
+    border-radius: 8px !important;
+    color: #f3f4f6 !important;
+    padding: 10px 14px !important;
+    height: auto !important;
+    font-size: 13px !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.form-control:focus {
+    border-color: var(--velora-accent) !important;
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+.form-control[disabled], .form-control[readonly] {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    color: rgba(255, 255, 255, 0.4) !important;
+    border-color: var(--velora-border) !important;
+}
+
+.input-group-addon {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+    border-color: var(--velora-border) !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Tables */
+.table {
+    margin-bottom: 0 !important;
+}
+
+.table > thead > tr > th {
+    border-bottom: 1px solid var(--velora-border) !important;
+    color: rgba(255, 255, 255, 0.4) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    font-size: 11px !important;
+    letter-spacing: 0.05em;
+    padding: 14px 20px !important;
+}
+
+.table > tbody > tr > td {
+    border-top: 1px solid var(--velora-border) !important;
+    padding: 16px 20px !important;
+    vertical-align: middle !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 13px !important;
+}
+
+.table-hover > tbody > tr:hover {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Status Badges */
+.label {
+    border-radius: 20px !important;
+    padding: 4px 10px !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid transparent;
+}
+
+.label-success {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    color: #10b981 !important;
+    border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.label-danger {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    color: #ef4444 !important;
+    border-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+.label-warning {
+    background-color: rgba(245, 158, 11, 0.1) !important;
+    color: #f59e0b !important;
+    border-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+.label-primary, .label-info {
+    background-color: rgba(99, 102, 241, 0.1) !important;
+    color: #818cf8 !important;
+    border-color: rgba(99, 102, 241, 0.2) !important;
+}
+
+/* Tabs customization */
+.nav-tabs-custom {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin-bottom: 25px !important;
+}
+
+.nav-tabs-custom > .nav-tabs {
+    border-bottom: 1px solid var(--velora-border) !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li > a {
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-weight: 500 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin-right: 20px !important;
+    padding: 10px 5px !important;
+    transition: all 0.2s ease !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li.active > a,
+.nav-tabs-custom > .nav-tabs > li.active:hover > a {
+    background: transparent !important;
+    color: #fff !important;
+    border-bottom: 2px solid var(--velora-accent) !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li:hover > a {
+    color: #fff !important;
+}
+
+/* Custom CSS overrides for select2 */
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid var(--velora-border) !important;
+    border-radius: 8px !important;
+    height: auto !important;
+    padding: 6px 12px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered,
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+    color: #f3f4f6 !important;
+}
+
+.select2-dropdown {
+    background-color: #12131a !important;
+    border: 1px solid var(--velora-border) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+}
+
+.select2-results__option {
+    background-color: transparent !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    padding: 8px 12px !important;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: var(--velora-accent) !important;
+    color: #fff !important;
+}
+
+/* Callouts overrides */
+.callout {
+    border-radius: 8px !important;
+    padding: 15px 20px !important;
+    border: 1px solid var(--velora-border) !important;
+}
+.callout.callout-info {
+    background-color: rgba(59, 130, 246, 0.05) !important;
+    border-left: 4px solid #3b82f6 !important;
+    color: #93c5fd !important;
+}
+.callout.callout-danger {
+    background-color: rgba(239, 68, 68, 0.05) !important;
+    border-left: 4px solid #ef4444 !important;
+    color: #fca5a5 !important;
+}
+.callout.callout-warning {
+    background-color: rgba(245, 158, 11, 0.05) !important;
+    border-left: 4px solid #f59e0b !important;
+    color: #fde047 !important;
+}
+
+/* Code block overrides */
+code {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    color: #f43f5e !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 4px !important;
+    padding: 2px 6px !important;
+}
+
+/* Footer layout */
+.main-footer {
+    background: transparent !important;
+    border-top: 1px solid var(--velora-border) !important;
+    color: rgba(255, 255, 255, 0.4) !important;
+    font-size: 12px !important;
+    padding: 20px 30px !important;
+}
+
+.main-footer a {
+    color: var(--velora-accent) !important;
+}
+
+/* Small Info boxes (Overview dashboard widgets) */
+.info-box {
+    background: var(--velora-card) !important;
+    border: 1px solid var(--velora-border) !important;
+    border-radius: var(--velora-radius) !important;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+    margin-bottom: 25px !important;
+}
+
+.info-box-icon {
+    background: rgba(255, 255, 255, 0.02) !important;
+    border-right: 1px solid var(--velora-border) !important;
+    height: 90px !important;
+    line-height: 90px !important;
+    color: #fff !important;
+}
+
+.info-box-content {
+    padding: 15px 20px !important;
+}
+
+.info-box-text {
+    font-size: 11px !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4) !important;
+    font-weight: 600 !important;
+}
+
+.info-box-number {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+    margin-top: 4px;
+    letter-spacing: -0.02em;
+}

@@ -1,0 +1,94 @@
+.stat_block {
+    @apply flex items-center relative;
+    @apply col-span-3 md:col-span-2 lg:col-span-6;
+    @apply px-4 py-3 md:p-4 lg:p-5;
+    background: var(--velora-card) !important;
+    backdrop-filter: blur(var(--velora-blur)) !important;
+    -webkit-backdrop-filter: blur(var(--velora-blur)) !important;
+    border: 1px solid var(--velora-border) !important;
+    border-radius: var(--velora-radius) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+
+    & > .status_bar {
+        @apply w-1 h-full absolute left-0 top-0 rounded-l sm:hidden;
+    }
+
+    & > .icon {
+        @apply hidden flex-shrink-0 items-center justify-center rounded-xl w-12 h-12;
+        @apply transition-colors duration-500;
+        @apply sm:flex sm:mr-4;
+        background: rgba(255, 255, 255, 0.02) !important;
+        border: 1px solid var(--velora-border) !important;
+        color: var(--velora-accent) !important;
+
+        & > svg {
+            @apply w-5 h-5 m-auto;
+        }
+    }
+}
+
+.terminal {
+    @apply flex flex-col w-full;
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid var(--velora-border) !important;
+    border-radius: var(--velora-radius) !important;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important;
+
+    & .overflows_container {
+        @apply -ml-4 sm:ml-0;
+        width: 100%;
+
+        @screen sm {
+            @apply w-full;
+        }
+    }
+
+    & > .container {
+        @apply p-3 sm:p-4 min-h-[18rem] flex-1 font-mono text-sm;
+        background: transparent !important;
+
+        & #terminal {
+            @apply h-full;
+
+            &::-webkit-scrollbar-track {
+                @apply w-2;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                @apply bg-gray-900;
+            }
+        }
+    }
+
+    & .command_icon {
+        @apply flex items-center top-0 left-0 absolute z-10 select-none h-full px-4 transition-colors duration-100;
+        color: var(--velora-accent) !important;
+    }
+
+    & .command_input {
+        @apply relative px-2 pl-12 pr-4 py-3 w-full font-mono text-sm;
+        background-color: rgba(255, 255, 255, 0.02) !important;
+        border: 0 !important;
+        border-top: 1px solid var(--velora-border) !important;
+        color: var(--velora-text) !important;
+        @apply focus:ring-0 outline-none focus-visible:outline-none;
+        transition: all 0.2s ease !important;
+
+        &:focus {
+            background-color: rgba(255, 255, 255, 0.04) !important;
+            border-top-color: var(--velora-accent) !important;
+        }
+    }
+}
+
+.chart_container {
+    @apply pt-2 relative;
+    background: var(--velora-card) !important;
+    backdrop-filter: blur(var(--velora-blur)) !important;
+    -webkit-backdrop-filter: blur(var(--velora-blur)) !important;
+    border: 1px solid var(--velora-border) !important;
+    border-radius: var(--velora-radius) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25) !important;
+    overflow: hidden;
+}

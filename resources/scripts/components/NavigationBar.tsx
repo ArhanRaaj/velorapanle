@@ -1,0 +1,100 @@
+import * as React from 'react';
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCogs, faLayerGroup, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
+import { useStoreState } from 'easy-peasy';
+import { ApplicationStore } from '@/state';
+import SearchContainer from '@/components/dashboard/search/SearchContainer';
+import tw from 'twin.macro';
+import styled from 'styled-components/macro';
+import http from '@/api/http';
+import SpinnerOverlay from '@/components/elements/SpinnerOverlay';
+import Tooltip from '@/components/elements/tooltip/Tooltip';
+import Avatar from '@/components/Avatar';
+import { useVelora } from '@/components/veloraui/VeloraThemeContext';
+
+const RightNavigation = styled.div`
+    & > a,
+    & > button,
+    & > .navigation-link {
+        ${tw`flex items-center h-full no-underline text-neutral-300 px-6 cursor-pointer transition-all duration-150`};
+        background: transparent !important;
+
+        &:active,
+        &:hover {
+            color: #fff !important;
+            background: rgba(255, 255, 255, 0.03) !important;
+        }
+
+        &:active,
+        &:hover,
+        &.active {
+            box-shadow: inset 0 -2px var(--velora-accent) !important;
+        }
+    }
+`;
+
+export default () => {
+    const name = useStoreState((state: ApplicationStore) => state.settings.data!.name);
+    const rootAdmin = useStoreState((state: ApplicationStore) => state.user.data!.rootAdmin);
+    const [isLoggingOut, setIsLoggingOut] = useState(false);
+    const { settings } = useVelora();
+
+    const onTriggerLogout = () => {
+        setIsLoggingOut(true);
+        http.post('/auth/logout').finally(() => {
+            // @ts-expect-error this is valid
+            window.location = '/';
+        });
+    };
+
+    return (
+        <div className={'w-full bg-[var(--velora-navbar)] backdrop-blur-md border-b border-[var(--velora-border)] shadow-lg sticky top-0 z-50 overflow-x-auto transition-all duration-300'}>
+            <SpinnerOverlay visible={isLoggingOut} />
+            <div className={'mx-auto w-full flex items-center h-[4rem] max-w-[1200px] px-4'}>
+                <div id={'logo'} className={'flex-1'}>
+                    <Link
+                        to={'/'}
+                        className={
+                            'flex items-center text-xl font-header font-bold no-underline text-neutral-100 hover:text-white transition-colors duration-150 tracking-tight'
+                        }
+                    >
+                        {settings.branding.logo_url ? (
+                            <img src={settings.branding.logo_url} alt={settings.branding.company_name || name} className="h-8 w-auto mr-2" />
+                        ) : (
+                            <span>{settings.branding.company_name || name}</span>
+                        )}
+                    </Link>
+                </div>
+                <RightNavigation className={'flex h-full items-center justify-center'}>
+                    <SearchContainer />
+                    <Tooltip placement={'bottom'} content={'Dashboard'}>
+                        <NavLink to={'/'} exact>
+                            <FontAwesomeIcon icon={faLayerGroup} />
+                        </NavLink>
+                    </Tooltip>
+                    {rootAdmin && (
+                        <Tooltip placement={'bottom'} content={'Admin'}>
+                            <a href={'/admin'} rel={'noreferrer'}>
+                                <FontAwesomeIcon icon={faCogs} />
+                            </a>
+                        </Tooltip>
+                    )}
+                    <Tooltip placement={'bottom'} content={'Account Settings'}>
+                        <NavLink to={'/account'}>
+                            <span className={'flex items-center w-5 h-5'}>
+                                <Avatar.User />
+                            </span>
+                        </NavLink>
+                    </Tooltip>
+                    <Tooltip placement={'bottom'} content={'Sign Out'}>
+                        <button onClick={onTriggerLogout}>
+                            <FontAwesomeIcon icon={faSignOutAlt} />
+                        </button>
+                    </Tooltip>
+                </RightNavigation>
+            </div>
+        </div>
+    );
+};
